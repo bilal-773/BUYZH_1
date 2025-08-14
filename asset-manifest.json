@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/BUYZH_1/static/css/main.18c83b50.css",
+    "main.js": "/BUYZH_1/static/js/main.89db30af.js",
+    "index.html": "/BUYZH_1/index.html",
+    "main.18c83b50.css.map": "/BUYZH_1/static/css/main.18c83b50.css.map",
+    "main.89db30af.js.map": "/BUYZH_1/static/js/main.89db30af.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.18c83b50.css",
+    "static/js/main.89db30af.js"
+  ]
+}
