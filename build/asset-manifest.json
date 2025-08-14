@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/BUYZH/static/css/main.6750226c.css",
-    "main.js": "/BUYZH/static/js/main.851a8b3f.js",
-    "index.html": "/BUYZH/index.html",
-    "main.6750226c.css.map": "/BUYZH/static/css/main.6750226c.css.map",
-    "main.851a8b3f.js.map": "/BUYZH/static/js/main.851a8b3f.js.map"
+    "main.css": "/BUYZH_NEW/static/css/main.18c83b50.css",
+    "main.js": "/BUYZH_NEW/static/js/main.4a642291.js",
+    "index.html": "/BUYZH_NEW/index.html",
+    "main.18c83b50.css.map": "/BUYZH_NEW/static/css/main.18c83b50.css.map",
+    "main.4a642291.js.map": "/BUYZH_NEW/static/js/main.4a642291.js.map"
   },
   "entrypoints": [
-    "static/css/main.6750226c.css",
-    "static/js/main.851a8b3f.js"
+    "static/css/main.18c83b50.css",
+    "static/js/main.4a642291.js"
   ]
 }

@@ -201,7 +201,7 @@ const Hero = () => {
         <div className="container">
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-number">500+</div>
+              <div className="stat-number">2</div>
               <div className="stat-label">Projects Completed</div>
             </div>
             <div className="stat-item">

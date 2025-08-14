@@ -130,11 +130,11 @@ const About = () => {
         <div className="about-stats" ref={statsRef}>
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-number" data-target="500">0</div>
+              <div className="stat-number" data-target="2">0</div>
               <div className="stat-label">Projects Delivered</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number" data-target="50">0</div>
+              <div className="stat-number" data-target="2">0</div>
               <div className="stat-label">Happy Clients</div>
             </div>
             <div className="stat-item">
