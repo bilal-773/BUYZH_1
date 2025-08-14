@@ -43,14 +43,44 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Voice agent sizing/position */
+elevenlabs-convai {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  transform: scale(0.85);
+  transform-origin: bottom right;
+  z-index: 10000;
+}
+
+@media (max-width: 768px) {
+  elevenlabs-convai {
+    right: 10px !important;
+    bottom: 10px !important;
+    transform: scale(0.75);
+  }
+}
+
 /* Selection color */
 ::selection {
   background: #6366f1;
   color: white;
 }
 
-/* Focus styles */
-*:focus {
+/* Focus styles: only show outlines for keyboard focusable controls */
+:focus { outline: none; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid #6366f1;
   outline-offset: 2px;
+}
+
+/* Do not show focus outline on the embedded voice agent */
+elevenlabs-convai,
+elevenlabs-convai:focus,
+elevenlabs-convai:focus-visible {
+  outline: none !important;
 }

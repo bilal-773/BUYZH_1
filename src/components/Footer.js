@@ -1,9 +1,22 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { useLocation, useNavigate } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
   const footerRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const goTo = (sectionId) => (e) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate(`/?scroll=${sectionId}`);
+    } else {
+      const el = document.querySelector(`#${sectionId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -59,18 +72,18 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Services</h4>
             <ul className="footer-links">
-              <li><a href="#services">AI Automations</a></li>
-              <li><a href="#services">AI Agents</a></li>
-              <li><a href="#services">Website Development</a></li>
-              <li><a href="#services">Consulting</a></li>
+              <li><a href="#" onClick={goTo('services')}>AI Automations</a></li>
+              <li><a href="#" onClick={goTo('services')}>AI Agents</a></li>
+              <li><a href="#" onClick={goTo('services')}>Website Development</a></li>
+              <li><a href="#" onClick={goTo('services')}>Consulting</a></li>
             </ul>
           </div>
 
           <div className="footer-section">
             <h4>Company</h4>
             <ul className="footer-links">
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="#" onClick={goTo('about')}>About Us</a></li>
+              <li><a href="#" onClick={goTo('contact')}>Contact</a></li>
               <li><a href="#">Careers</a></li>
               <li><a href="#">Blog</a></li>
             </ul>

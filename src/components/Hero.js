@@ -57,7 +57,7 @@ const Hero = () => {
     const cta = ctaRef.current;
     const floatingElements = floatingElementsRef.current;
 
-    // Apply elastic text animation to both title lines
+    // Apply elastic text animation with mobile safeguard
     const titleLines = title.querySelectorAll('.title-line-1, .title-line-2');
     titleLines.forEach(line => {
       createElasticTextAnimation(line);
@@ -171,10 +171,26 @@ const Hero = () => {
           </p>
           
           <div ref={ctaRef} className="hero-actions">
-            <a href="#contact" className="btn btn-large">
+            <a
+              href="#contact"
+              className="btn btn-large"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.querySelector('#contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
               Start Your Project
             </a>
-            <a href="#services" className="btn btn-secondary btn-large">
+            <a
+              href="#services"
+              className="btn btn-secondary btn-large"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.querySelector('#services');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
               Explore Services
             </a>
           </div>

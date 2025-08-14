@@ -11,6 +11,8 @@ const Contact = () => {
     company: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     try {
@@ -77,12 +79,10 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We\'ll get back to you soon.');
-    setFormData({ name: '', email: '', company: '', message: '' });
+  // Note: Using standard HTML POST to FormSubmit for reliability and to trigger activation
+  const handleSubmit = () => {
+    setIsSubmitting(true);
+    setTimeout(() => setIsSubmitting(false), 1500);
   };
 
   return (
@@ -110,7 +110,7 @@ const Contact = () => {
               <div className="info-icon">📧</div>
               <div className="info-content">
                 <h4>Email</h4>
-                <p>hello@buyzh.com</p>
+                <p>bilal221asif@gmail.com</p>
               </div>
             </div>
             <div className="info-item">
@@ -130,7 +130,18 @@ const Contact = () => {
           </div>
 
           <div className="contact-form-container">
-            <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
+            <form
+              ref={formRef}
+              className="contact-form"
+              action="https://formsubmit.co/bilal221asif@gmail.com"
+              method="POST"
+              target="_blank"
+              onSubmit={handleSubmit}
+            >
+              <input type="hidden" name="_subject" value="New inquiry from BUYZH website" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" value="https://bilal-773.github.io/BUYZH/#/?submitted=1" />
               <div className="form-group">
                 <label htmlFor="name">Full Name *</label>
                 <input
@@ -182,9 +193,12 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button type="submit" className="btn btn-large">
-                Send Message
+              <button type="submit" className="btn btn-large" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending…' : 'Send Message'}
               </button>
+              {errorMessage && (
+                <p style={{ marginTop: '10px', color: 'rgba(255,255,255,0.8)' }}>{errorMessage}</p>
+              )}
             </form>
           </div>
         </div>
